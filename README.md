@@ -191,13 +191,14 @@ Example in JSON config:
 
 | Feature | Free | Pro |
 | --- | --- | --- |
-| Platforms per batch | 3 | Unlimited |
-| Runs per day | 3 | Unlimited |
-| Draft mode & local queue | ✓ | ✓ |
-| Native schedule pre-fill | — | ✓ |
-| Article extraction (`extract_article`) | — | ✓ |
-| Metrics refresh & passive capture | — | ✓ |
-| Ledger history | 30 days | Unlimited |
+| Publishing to all 11 platforms | Unlimited | Unlimited |
+| Daily publish runs & platforms per batch | Unlimited | Unlimited |
+| Threads, per-platform variants & first comments | ✓ | ✓ |
+| Standalone Compose, Live Preview & Preflight | ✓ | ✓ |
+| Social Search & Engage (`search_posts`, `read_thread`, comments, replies) | — | ✓ |
+| Analytics & metrics readback (refresh, passive capture, trends) | — | ✓ |
+| Content Management (scheduling, Brand Voice, Swipe File, history import, `extract_article`, visual cards, export) | — | ✓ |
+| Publishing ledger history | 7 days | Unlimited |
 
 See [posttab.app/pricing](https://posttab.app/pricing) for details.
 
