@@ -4,7 +4,7 @@
 
 PostTab gives your AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, and other MCP clients) real browser tabs to draft, schedule, and track posts across **X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube Shorts, TikTok, and Instagram** — with **zero social media API keys**.
 
-[Website](https://posttab.app) · [Docs](https://posttab.app/docs) · [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
+[Website](https://posttab.app) · [MCP Docs](https://posttab.app/mcp) · [Agent Skill](https://posttab.app/skill) · [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
 
 ---
 
@@ -217,7 +217,7 @@ See [posttab.app/pricing](https://posttab.app/pricing) for details.
 - **`login_required`:** Sign in to that platform in the same Chrome profile and retry (or call `manage_schedule` with `push_to_tabs`).
 - **`PLAN_REQUIRED` / `QUOTA_EXCEEDED`:** You reached a Free plan limit or invoked a Pro-only feature. The post remains safely queued in your local ledger.
 
-Need help? Check the [full docs](https://posttab.app/docs) or email [support@posttab.app](mailto:support@posttab.app).
+Need help? Check the [MCP docs](https://posttab.app/mcp), [Agent Skill guide](https://posttab.app/skill), or email [support@posttab.app](mailto:support@posttab.app).
 
 ---
 
