@@ -2,7 +2,7 @@
 
 **Local-first, browser-native social media publishing MCP server for AI agents.**
 
-PostTab gives your AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, and other MCP clients) real browser tabs to draft, schedule, and track posts across **X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube Shorts, TikTok, and Instagram** — with **zero social media API keys**.
+PostTab gives your AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, and other MCP clients) real browser tabs to draft, schedule, and track posts across **X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube Shorts, TikTok, Instagram, and Facebook** — with **zero social media API keys**.
 
 [Website](https://posttab.app) · [MCP Docs](https://posttab.app/mcp) · [Agent Skill](https://posttab.app/skill) · [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
 
@@ -37,7 +37,7 @@ AI Agent ──MCP stdio──▶ posttab-mcp ──ws://127.0.0.1:19428──�
 ### 1. Install the Chrome Extension
 
 1. Install [PostTab from the Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba).
-2. In that same Chrome profile, sign in to the platforms you want to publish to (X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube, TikTok, Instagram).
+2. In that same Chrome profile, sign in to the platforms you want to publish to (X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube, TikTok, Instagram, Facebook).
 
 ### 2. Add `posttab-mcp` to Your MCP Client
 
@@ -90,12 +90,13 @@ Pass these platform IDs in `platforms`:
 | `linkedin` | LinkedIn | `post`, `article`, `video` | Native (Pro) / Local queue | Yes |
 | `reddit` | Reddit | `post` | Local queue | Yes |
 | `substack` | Substack | `post`, `article` | Native (Pro) / Local queue | Yes |
-| `medium` | Medium | `article` | Local queue | — |
-| `threads` | Threads | `post` | Local queue | — |
-| `bluesky` | Bluesky | `post` | Local queue | — |
-| `youtube` | YouTube Shorts | `video` | Native (Pro) / Local queue | — |
-| `tiktok` | TikTok | `video` | Native (Pro) / Local queue | — |
-| `instagram` | Instagram | `post`, `video` | Local queue | — |
+| `medium` | Medium | `article` | Local queue | Yes |
+| `threads` | Threads | `post` | Local queue | Yes |
+| `bluesky` | Bluesky | `post` | Local queue | Yes |
+| `youtube` | YouTube Shorts | `video` | Native (Pro) / Local queue | Yes |
+| `tiktok` | TikTok | `video` | Native (Pro) / Local queue | Yes |
+| `instagram` | Instagram | `post`, `video` | Local queue | Yes |
+| `facebook` | Facebook | `post`, `video` | Local queue | Yes |
 
 ---
 

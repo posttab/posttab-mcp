@@ -1,6 +1,6 @@
 ---
 name: posttab
-description: Local-first, browser-native AI social media growth OS (MCP + CLI + Chrome Extension) for X (Twitter), LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube Shorts, TikTok, and Instagram — zero social media API keys required. Use whenever the user asks to publish, draft, schedule, cross-post, write threads, repurpose articles/changelogs/git diffs for social media, attach first-comment links/auto-plugs, check post preflight rules, read engagement metrics, import historical posts, manage Brand Voice, read/reply to comments, quote posts, clip swipe-file inspiration, or search Reddit/X/LinkedIn/Substack for high-intent discussions.
+description: Local-first, browser-native AI social media growth OS (MCP + CLI + Chrome Extension) for X (Twitter), LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube Shorts, TikTok, Instagram, and Facebook — zero social media API keys required. Use whenever the user asks to publish, draft, schedule, cross-post, write threads, repurpose articles/changelogs/git diffs for social media, attach first-comment links/auto-plugs, check post preflight rules, read engagement metrics, import historical posts, manage Brand Voice, read/reply to comments, quote posts, clip swipe-file inspiration, or search Reddit/X/LinkedIn/Substack for high-intent discussions.
 ---
 
 # PostTab — Local-First AI Social Growth Skill
