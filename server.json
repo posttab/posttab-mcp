@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.posttab/posttab-mcp",
+  "title": "PostTab",
+  "description": "Local-first social media MCP for 11 platforms using real browser tabs. Zero API keys.",
+  "version": "2.3.0",
+  "websiteUrl": "https://posttab.app",
+  "repository": {
+    "url": "https://github.com/posttab/posttab-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "posttab-mcp",
+      "version": "2.3.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "POSTTAB_BRIDGE_PORT",
+          "description": "Loopback WebSocket bridge port shared with the PostTab browser extension.",
+          "default": "19428",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "POSTTAB_BRIDGE_TOKEN",
+          "description": "Optional shared secret between posttab-mcp and the PostTab browser extension.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "POSTTAB_DB_PATH",
+          "description": "Custom path for the local SQLite publishing ledger.",
+          "default": "~/.posttab/posttab.db",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "POSTTAB_CONNECT_WAIT_MS",
+          "description": "Milliseconds to wait for the browser extension to connect before queueing locally.",
+          "default": "12000",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,45 +1,51 @@
 # posttab-mcp
 
-**Local-first, browser-native social media publishing MCP server for AI agents.**
+**Local-first, browser-native AI social media growth OS (MCP + CLI + Agent Skills + Multi-Browser Extension).**
 
-PostTab gives your AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, and other MCP clients) real browser tabs to draft, schedule, and track posts across **X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube Shorts, TikTok, Instagram, and Facebook** — with **zero social media API keys**.
+[![npm version](https://img.shields.io/npm/v/posttab-mcp.svg)](https://www.npmjs.com/package/posttab-mcp)
+[![npm downloads](https://img.shields.io/npm/dw/posttab-mcp.svg)](https://www.npmjs.com/package/posttab-mcp)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.13-brightgreen.svg)](https://nodejs.org)
+[![Platforms](https://img.shields.io/badge/platforms-11-4142F5.svg)](https://posttab.app/mcp)
+[![Browsers](https://img.shields.io/badge/browsers-Chrome%20%7C%20Arc%20%7C%20Brave%20%7C%20Edge%20%7C%20Vivaldi%20%7C%20Dia-18181b.svg)](https://posttab.app/download)
 
-[Website](https://posttab.app) · [MCP Docs](https://posttab.app/mcp) · [Agent Skill](https://posttab.app/skill) · [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
+PostTab gives your AI agent (**Claude Code, Codex, Claude Desktop, Cursor, Windsurf, ChatGPT, OpenClaw**) real logged-in browser tabs to publish, natively schedule, listen, engage, and read back analytics across **11 platforms** — **X (Twitter) & X Articles, LinkedIn, Reddit, Substack, Medium, Threads, Bluesky, YouTube Shorts, TikTok, Instagram, and Facebook** — with **zero social media API keys** and **zero X API fees**.
+
+[Website](https://posttab.app) · [Download Extension (Multi-Browser)](https://posttab.app/download) · [MCP Docs](https://posttab.app/mcp) · [Agent Skills](https://posttab.app/skill) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
 
 ---
 
-## How It Works
+## Why PostTab
 
-`posttab-mcp` runs locally over MCP stdio and bridges to the **PostTab Chrome extension** over loopback WebSocket (`127.0.0.1`). The extension opens each platform's composer in your own signed-in Chrome tabs and pre-fills your content, images, or video. By default it operates in **draft mode** so you review and click Post yourself.
+- **Zero API keys, zero X API tax:** Works directly through your existing logged-in browser tabs — including platforms with expensive or nonexistent official APIs (X Articles, Substack, Medium, Reddit, TikTok, Instagram, Facebook).
+- **Multi-browser standalone extension (no store lock-in):** Download the verified MV3 package directly from [posttab.app/download](https://posttab.app/download) and install in 30 seconds on **Google Chrome 116+, Arc, Brave, Microsoft Edge, Vivaldi, or Dia**.
+- **22 MCP tools + CLI + Agent Skills:** Not just posting — full lifecycle publishing (`variants`, native threads, `firstComment` auto-plugs, LinkedIn PDF carousels, up to **2 GB** local video), 5-platform native scheduling, bidirectional comment inbox, social listening (`search_posts` / `read_thread`), Brand Voice profiles, Swipe File (`Alt+Shift+S`), and 11-platform metrics readback.
+- **Local-first privacy:** Bridges exclusively over loopback `ws://127.0.0.1:19428` and stores everything in a local SQLite ledger (`~/.posttab/posttab.db`). Cookies, passwords, drafts, comments, and analytics stay on your machine.
+- **Direct publish or Draft-First — your choice:** Publishes directly by default (`auto_publish`, with graceful fallback to `draft_ready` if confirmation is blocked), or pass `mode: "draft"` / toggle extension Settings to review every composer tab before clicking Post.
 
 ```text
-AI Agent ──MCP stdio──▶ posttab-mcp ──ws://127.0.0.1:19428──▶ PostTab Extension ──▶ Composer Tabs
-                             │                                         │
-                             └──── ~/.posttab/posttab.db (SQLite) ◀────┴── Published URLs & Metrics
+AI Agent ──MCP stdio──▶ posttab-mcp ──ws://127.0.0.1:19428──▶ PostTab Extension ──▶ Real Browser Tabs
+   │                         │                                         │              (Chrome/Arc/Brave/
+   └─ Agent Skills (SKILL.md)└──── ~/.posttab/posttab.db (SQLite) ◀────┴── URLs & Metrics  Edge/Vivaldi/Dia)
 ```
-
-- **Draft-first by default:** Composer tabs are pre-filled for human review; nothing is published unless you click Post (or explicitly pass `mode: "auto_publish"`).
-- **Zero API keys:** Uses your existing logged-in browser sessions.
-- **Local SQLite ledger:** Tracks drafts, scheduled posts, published URLs, campaigns, and engagement metrics at `~/.posttab/posttab.db`.
-- **Multi-client ready:** Run multiple MCP clients at once (e.g., Claude Code + Cursor). The first `posttab-mcp` process becomes the local bridge hub and others relay through it automatically.
 
 ---
 
 ## Prerequisites
 
-- **Node.js 22.13 or later** (uses Node's built-in `node:sqlite`; check with `node -v`)
-- **Chrome or Edge 116+** with the [PostTab Chrome extension](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) installed
+- **Node.js 22.13+** (uses built-in `node:sqlite`; check with `node -v`)
+- **Any Chromium 116+ browser** (**Google Chrome, Arc, Brave, Microsoft Edge, Vivaldi, or Dia**) with the [PostTab extension](https://posttab.app/download) installed
 
 ---
 
 ## Quick Start
 
-### 1. Install the Chrome Extension
+### 1. Install the Multi-Browser Extension (30 seconds)
 
-1. Install [PostTab from the Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba).
-2. In that same Chrome profile, sign in to the platforms you want to publish to (X, LinkedIn, Substack, Reddit, Medium, Threads, Bluesky, YouTube, TikTok, Instagram, Facebook).
+1. Download the standalone SHA-256 verified MV3 package from **[posttab.app/download](https://posttab.app/download)** and unzip into a permanent folder (e.g. `~/Applications/PostTab`).
+2. Open `chrome://extensions` (or your browser's Extensions page), enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
+3. In that same browser profile, sign in to the social platforms you want to use.
 
-### 2. Add `posttab-mcp` to Your MCP Client
+### 2. Add `posttab-mcp` to Your AI Agent
 
 #### Claude Code
 
@@ -47,7 +53,13 @@ AI Agent ──MCP stdio──▶ posttab-mcp ──ws://127.0.0.1:19428──�
 claude mcp add posttab -- npx -y posttab-mcp
 ```
 
-#### Claude Desktop, Cursor, Windsurf, and other JSON-configured clients
+#### Codex
+
+```bash
+codex mcp add posttab -- npx -y posttab-mcp
+```
+
+#### Claude Desktop, Cursor, Windsurf, ChatGPT & JSON-configured MCP Clients
 
 ```json
 {
@@ -60,166 +72,168 @@ claude mcp add posttab -- npx -y posttab-mcp
 }
 ```
 
-Where to put the config:
+Config file locations:
+- **Claude Desktop:** Settings → Developer → Edit Config (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\Claude\claude_desktop_config.json` on Windows)
+- **Cursor:** `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project)
+- **Windsurf:** `~/.codeium/windsurf/mcp_config.json`
 
-- **Claude Desktop:** Settings → Developer → Edit Config (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\Claude\claude_desktop_config.json` on Windows), then restart Claude Desktop.
-- **Cursor:** `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project), then enable `posttab` under Settings → MCP.
-- **Windsurf:** `~/.codeium/windsurf/mcp_config.json` (or Settings → Cascade → MCP servers → View raw config), then refresh the server list.
+### 3. Install Agent Skills (Recommended)
 
-### 3. Verify the Connection
+Give Claude Code, Codex, Cursor, or OpenClaw built-in playbooks for multi-platform threads, git-diff product launches, article repurposing, and social listening:
 
-Ask your AI agent:
+```bash
+npx -y skills add posttab/posttab-mcp
+```
+
+This repository ships **4 modular Agent Skills** under [`skills/`](./skills):
+
+| Skill | Path | What It Does |
+| --- | --- | --- |
+| **`posttab`** | [`skills/posttab/SKILL.md`](./skills/posttab/SKILL.md) | Complete 11-platform social growth OS playbook (all 22 MCP tools, preflight rules, rate limits, voice & analytics). |
+| **`git-diff-to-social-launch`** | [`skills/git-diff-to-social-launch/SKILL.md`](./skills/git-diff-to-social-launch/SKILL.md) | Turn recent commits, `git diff`, or `CHANGELOG.md` into native launch posts across X, LinkedIn, Reddit, Bluesky, Threads, and Substack. |
+| **`repurpose-markdown-to-social`** | [`skills/repurpose-markdown-to-social/SKILL.md`](./skills/repurpose-markdown-to-social/SKILL.md) | Publish a Markdown article to X Articles, Substack, Medium, and LinkedIn (with `canonicalUrl`) and schedule a 5-day derivative campaign. |
+| **`social-listening-lead-finder`** | [`skills/social-listening-lead-finder/SKILL.md`](./skills/social-listening-lead-finder/SKILL.md) | Search X, Reddit, LinkedIn, and Substack for high-intent discussions and craft helpful, non-spammy replies. |
+
+You can also fetch the core skill directly from [`https://posttab.app/SKILL.md`](https://posttab.app/SKILL.md).
+
+### 4. Verify Connection & Unlock Pro (Optional)
+
+Ask your agent:
 
 > "Call PostTab `list_platforms`."
 
-You should see `extensionConnected: true`, your active plan, and the platforms you're signed in to. Clicking the PostTab toolbar icon in Chrome should also show **MCP Connected**.
-
-### 4. Activate Pro (Optional)
-
-If you have a Pro or Lifetime license (`pt_live_...`), click the PostTab toolbar icon → **Settings & MCP** → paste your license key into **PostTab Pro License Key** → **Save & Verify**.
+You should see `extensionConnected: true`, your active plan, and the platforms signed in within your browser profile. To unlock **Pro** or **Early Bird Lifetime**, simply sign in to your account at **[posttab.app](https://posttab.app)** in the same browser profile — the extension syncs your plan automatically (no manual license key required).
 
 ---
 
-## Supported Platforms
+## Supported Platforms (11)
 
-Pass these platform IDs in `platforms`:
-
-| ID | Platform | Content Kinds | Scheduling | Metrics Readback |
-| --- | --- | --- | --- | --- |
-| `x` | X (Twitter) | `post`, `article`, `video` | Native (Pro) / Local queue | Yes |
-| `linkedin` | LinkedIn | `post`, `article`, `video` | Native (Pro) / Local queue | Yes |
-| `reddit` | Reddit | `post` | Local queue | Yes |
-| `substack` | Substack | `post`, `article` | Native (Pro) / Local queue | Yes |
-| `medium` | Medium | `article` | Local queue | Yes |
-| `threads` | Threads | `post` | Local queue | Yes |
-| `bluesky` | Bluesky | `post` | Local queue | Yes |
-| `youtube` | YouTube Shorts | `video` | Native (Pro) / Local queue | Yes |
-| `tiktok` | TikTok | `video` | Native (Pro) / Local queue | Yes |
-| `instagram` | Instagram | `post`, `video` | Local queue | Yes |
-| `facebook` | Facebook | `post`, `video` | Local queue | Yes |
+| ID | Platform | Content Kinds | Scheduling | Native Features | Metrics Readback |
+| --- | --- | --- | --- | --- | --- |
+| `x` | **X (Twitter)** | `post`, `article` (X Articles), `video` | Native (Pro) / Local queue | Thread, FirstComment, Comments, Quote, Search, HistoryImport | Yes |
+| `linkedin` | **LinkedIn** | `post`, `article`, `video` | Native (Pro) / Local queue | FirstComment, Comments, Search, HistoryImport, PDF Carousel | Yes |
+| `reddit` | **Reddit** | `post` | Local queue | Flair, Link Post, FirstComment, Comments, Search, HistoryImport | Yes |
+| `substack` | **Substack** | `post` (Notes), `article` | Native (Pro) / Local queue | FirstComment, Comments, Search, HistoryImport, Canonical URL | Yes |
+| `medium` | **Medium** | `article` | Local queue | Canonical URL, Inline Images, Topics | Yes |
+| `threads` | **Threads** | `post`, `video` | Local queue | Thread, Quote | Yes |
+| `bluesky` | **Bluesky** | `post` | Local queue | Thread, Quote | Yes |
+| `youtube` | **YouTube Shorts** | `video` | Native (Pro) / Local queue | Title, Description, Tags, Cover | Yes |
+| `tiktok` | **TikTok** | `video` | Native (Pro) / Local queue | Caption, Cover | Yes |
+| `instagram` | **Instagram** | `post`, `video` (Reels) | Local queue | Carousel Images, Reels | Yes |
+| `facebook` | **Facebook** | `post`, `video` | Local queue | Multi-image Posts, Video | Yes |
 
 ---
 
-## MCP Tools
+## MCP Tools (22), Resources (3), Prompts (6) & CLI
+
+### Publishing, Preflight & Extraction
 
 | Tool | Description |
 | --- | --- |
-| `list_platforms` | Check extension connection, active plan/features, signed-in browser accounts, and platform capabilities. |
-| `publish_post` | Draft, schedule, or publish a short social post (`text`, optional `title`, `subreddit`, up to 4 `images`, `scheduleAt`, `campaignId`, `mode`). |
-| `publish_article` | Draft, schedule, or publish a long-form Markdown article (`title`, `markdown`, optional `subtitle`, `coverImage`, up to 5 `tags`, `canonicalUrl`, `sourcePath`, `scheduleAt`, `campaignId`, `mode`). |
-| `publish_video` | Upload and pre-fill a short video (`video`, `title`, optional `description`, up to 10 `tags`, `coverImage`, `scheduleAt`, `campaignId`, `mode`). |
-| `extract_article` | Open a URL in your browser (using your existing sessions) and return clean Markdown, title, and image URLs *(Pro)*. |
-| `list_posts` | Query the local SQLite ledger by `status`, `platform`, `campaignId`, `fromDate`/`toDate`, or `search`. Works offline. |
-| `manage_schedule` | Plan multi-day campaigns without opening tabs (`upsert`), `reschedule`, `cancel`, or open composer tabs when ready (`push_to_tabs`). |
-| `update_post_record` | Manually update a delivery's `status`, `publishedUrl`, `publishedAt`, `scheduledFor`, or `notes` in the ledger. |
-| `get_post_metrics` | Read views, likes, replies, reposts, and bookmarks from the ledger with top performers. Set `refresh: true` *(Pro)* to re-read up to 10 live posts in a background tab (15-min cooldown per platform). |
-| `export_ledger` | Export the publishing ledger as `markdown` or `json` to a local file. |
+| `list_platforms` | Check extension connection, active plan/features, signed-in browser accounts, and platform capabilities. Call first. |
+| `check_post_preflight` | Offline platform-rule linter (character limits, LinkedIn 3-line fold hook, outbound-link reach advice, Reddit norms, cross-post spam checks). |
+| `publish_post` | Publish or draft short posts with per-platform `variants`, native `thread`, `firstComment` auto-plug, `subreddit`/`flair`/`linkUrl`, images, LinkedIn `documentPdf` carousel, `evergreen`, `scheduleAt`, and `campaignId`. |
+| `publish_article` | Publish or draft long-form Markdown articles (`title`, `subtitle`, `markdown`, `coverImage`, `tags`, `canonicalUrl`, `firstComment`, `scheduleAt`) to X Articles, Substack, Medium, and LinkedIn. |
+| `publish_video` | Stream local video (**up to 2 GB** via binary WebSocket + IndexedDB) or remote URL (up to 50 MB) to YouTube Shorts, TikTok, Instagram Reels, Facebook, X, LinkedIn, and Threads. |
+| `extract_article` | Open a URL in your real browser session and extract clean Markdown, title, and image URLs *(Pro)*. |
 
-### Publishing Modes & Scheduling
+### Scheduling, Ledger & 11-Platform Analytics
 
-- **`mode: "draft"` (default):** Pre-fills the platform composer so you review and click Post/Schedule yourself.
-- **`mode: "auto_publish"`:** Also clicks Post/Schedule. Only use when explicitly desired.
-- **`scheduleAt`:** Future ISO 8601 timestamp with timezone offset (e.g. `2027-01-05T09:00:00-05:00` or `2027-01-05T14:00:00Z`). On Pro, platforms with native scheduling get their schedule picker pre-filled; other platforms (and Free plans) are queued locally and the extension notifies you when they are due.
+| Tool | Description |
+| --- | --- |
+| `manage_schedule` | Plan multi-day campaigns offline without opening tabs (`upsert`), `reschedule`, `cancel`, or launch tabs (`push_to_tabs`). |
+| `list_posts` | Query the local SQLite ledger by `status`, `platform`, `campaignId`, `brandId`, `evergreenOnly`, date range, or search text. |
+| `update_post_record` | Manually update a delivery's `status`, `publishedUrl`, `publishedAt`, `scheduledFor`, or `notes`. |
+| `get_post_metrics` | Read views, likes, replies, reposts, and bookmarks across all 11 platforms. Set `refresh: true` *(Pro)* to re-fetch up to 10 live posts (15-min cooldown/platform). |
+| `export_ledger` | Export the publishing ledger as `markdown` or `json` to a local file *(Pro)*. |
 
-### Media Inputs
+### Brand Voice & Cold Start
 
-Media attachments (`images`, `coverImage`, `video`) take `{ "source": "<path or https URL>", "altText?": "..." }`:
+| Tool | Description |
+| --- | --- |
+| `manage_brand_voice` | Manage Brand Voice profiles (`get` \| `set` \| `list` \| `delete`) including tone, style rules, banned phrases, CTA, and `expectedAccounts` wrong-account guard *(Pro)*. |
+| `import_history` | Import your last 20 published posts & metrics from X, LinkedIn, Reddit, or Substack into SQLite for instant style calibration (10-min cooldown) *(Pro)*. |
 
-- **Local files:** absolute paths, `~/...`, or paths relative to the agent's working directory (**max 50 MB**).
-- **Remote URLs:** `https://` URLs (**max 20 MB**).
+### Bidirectional Engagement & Social Listening *(Pro)*
 
-### Delivery Statuses
+| Tool | Description |
+| --- | --- |
+| `draft_first_comment` | Open a published post and attach a follow-up auto-plug / UTM link in the first comment. |
+| `get_post_comments` | Fetch reader comments on your posts (`unrepliedOnly`, `refresh`, 5-min cooldown). |
+| `draft_reply` | Reply to a reader comment or high-intent thread (marks comment replied in local inbox). |
+| `quote_post` | Create a quote-post on X, Bluesky, or Threads. |
+| `search_posts` | Search Reddit, X, LinkedIn, or Substack for high-intent discussions (max 20 results, 5-min cooldown/platform). |
+| `read_thread` | Read the original post and top comments of a Reddit, X, LinkedIn, or Substack thread. |
 
-Each platform in a post is tracked as a delivery:
+### Swipe File & Idea Inbox *(Pro)*
 
-`queued` → `draft_ready` → `scheduled` / `published` (plus `login_required`, `failed`, `canceled`).
+| Tool | Description |
+| --- | --- |
+| `save_idea` | Save a content idea or swipe-file post (also clip directly in browser with `Alt+Shift+S`). |
+| `list_ideas` | Filter saved ideas and swipe clips by `kind`, `brandId`, `platform`, `tag`, or keyword. |
+| `delete_idea` | Remove an idea or swipe clip from local SQLite. |
+
+### Built-in MCP Resources, Prompts & CLI
+
+- **MCP Resources (3):** `posttab://voice-profile`, `posttab://top-posts`, `posttab://platform-rules`
+- **Built-in Prompts (6):** `launch_from_git_diff`, `repurpose_article_campaign`, `weekly_metrics_retrospective`, `find_and_reply_leads`, `turn_swipe_into_post`, `adapt_variants`
+- **CLI:** `npx posttab <preflight|schedule|publish|ledger|export|voice|ideas>` for terminal scripts, git hooks, and CI.
 
 ---
 
-## Example Prompts
+## Publishing Modes, Scheduling & Media
 
-- **Plan a launch week:**
-  > "Read `CHANGELOG.md` and plan a 5-day launch campaign called 'v2 launch' with PostTab: one X post and one LinkedIn post per day at 9:00 New York time, plus a Substack article on day 3. Use `manage_schedule` (`upsert`) first and show me the plan before pushing anything to tabs."
-- **Repurpose a blog post:**
-  > "Turn `docs/blog/local-first.md` into an X Article and a Medium article with `publish_article` in draft mode, keeping the canonical URL. Then draft 3 short posts for X, Threads, and Bluesky linking to it."
-- **Learn from what performed well:**
-  > "Call `get_post_metrics` for the last 14 days sorted by replies. Tell me which hooks worked best, check `list_posts` for what's already scheduled, and queue 3 follow-up posts for next week."
+- **`mode`:** Defaults to `auto_publish` (fills composer and clicks Post/Schedule, gracefully falling back to `draft_ready` if confirmation is blocked). Pass `mode: "draft"` — or set Draft-First in Extension Settings — whenever you want to review tabs before posting.
+- **`scheduleAt`:** Future ISO 8601 timestamp with timezone offset (e.g. `2027-01-05T09:00:00-05:00`). On Pro, `x`, `linkedin`, `substack`, `youtube`, and `tiktok` use native platform scheduling; other platforms queue locally with browser reminders.
+- **Media (`images`, `coverImage`, `video`, `documentPdf`):** Pass `{ "source": "<path or https URL>", "altText?": "..." }`. Local files stream up to **2 GB** over loopback binary WebSocket + IndexedDB; remote `https://` URLs support up to **50 MB**.
 
 ---
 
 ## Configuration (Optional)
 
-Environment variables supported by `posttab-mcp`:
-
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `POSTTAB_BRIDGE_PORT` | `19428` | Loopback WebSocket port. Must match the port set in the extension's **Settings & MCP** tab. |
-| `POSTTAB_BRIDGE_TOKEN` | *(unset)* | Optional shared secret. Set the same token in the extension's **Settings & MCP** tab. |
-| `POSTTAB_DB_PATH` | `~/.posttab/posttab.db` | Custom path for the local SQLite ledger. |
-| `POSTTAB_CONNECT_WAIT_MS` | `12000` | How long a tool call waits for the extension to connect before falling back to `queued`. |
-
-Example with Claude Code:
-
-```bash
-claude mcp add posttab \
-  -e POSTTAB_BRIDGE_PORT=19428 \
-  -e POSTTAB_BRIDGE_TOKEN=choose-a-long-random-string \
-  -- npx -y posttab-mcp
-```
-
-Example in JSON config:
-
-```json
-{
-  "mcpServers": {
-    "posttab": {
-      "command": "npx",
-      "args": ["-y", "posttab-mcp"],
-      "env": {
-        "POSTTAB_BRIDGE_PORT": "19428",
-        "POSTTAB_BRIDGE_TOKEN": "choose-a-long-random-string",
-        "POSTTAB_DB_PATH": "/Users/you/.posttab/posttab.db"
-      }
-    }
-  }
-}
-```
+| `POSTTAB_BRIDGE_PORT` | `19428` | Loopback WebSocket port (must match extension **Settings & MCP**). |
+| `POSTTAB_BRIDGE_TOKEN` | *(unset)* | Optional shared secret between `posttab-mcp` and the extension. |
+| `POSTTAB_DB_PATH` | `~/.posttab/posttab.db` | Custom path for the local SQLite ledger (multi-profile isolation supported automatically). |
+| `POSTTAB_CONNECT_WAIT_MS` | `12000` | Wait timeout (ms) for extension connection before queueing locally. |
 
 ---
 
 ## Free vs. Pro
 
-| Feature | Free | Pro |
+| Feature | Free (`$0`) | Pro (`$19/mo` · `$159/yr` · `$79 Lifetime`) |
 | --- | --- | --- |
-| Publishing to all 11 platforms | Unlimited | Unlimited |
-| Daily publish runs & platforms per batch | Unlimited | Unlimited |
-| Threads, per-platform variants & first comments | ✓ | ✓ |
-| Standalone Compose, Live Preview & Preflight | ✓ | ✓ |
-| Social Search & Engage (`search_posts`, `read_thread`, comments, replies) | — | ✓ |
-| Analytics & metrics readback (refresh, passive capture, trends) | — | ✓ |
-| Content Management (scheduling, Brand Voice, Swipe File, history import, `extract_article`, visual cards, export) | — | ✓ |
-| Publishing ledger history | 7 days | Unlimited |
+| Unlimited publishing across all 11 platforms | ✓ | ✓ |
+| Threads, per-platform `variants` & First Comment Auto-Plug | ✓ | ✓ |
+| Long-form articles & local video up to 2 GB | ✓ | ✓ |
+| Standalone Workspace Compose, Live Preview & Preflight Linter | ✓ | ✓ |
+| Social Search & Engage Inbox (`search_posts`, `read_thread`, comments, replies, quotes) | — | ✓ |
+| 11-Platform Analytics & Metrics Readback (on-demand + passive sync, 14d trends) | — | ✓ |
+| Native scheduling (`scheduleAt`), calendar queue & Evergreen recycling | — | ✓ |
+| Multi-Brand Voice, 1-Click History Import, Swipe File, `extract_article`, PNG/PDF cards | — | ✓ |
+| Local SQLite publishing history & export | 7 days | Unlimited + JSON/MD export |
 
-See [posttab.app/pricing](https://posttab.app/pricing) for details.
+See full details and 14-day refund policy at **[posttab.app/pricing](https://posttab.app/pricing)**.
 
 ---
 
 ## Privacy & Security
 
-- **Localhost only:** The WebSocket bridge binds exclusively to `127.0.0.1`, rejects web origins, and only accepts the PostTab extension.
-- **Data stays local:** Drafts, post content, media, and metrics stay on your machine in `~/.posttab/posttab.db`.
-- **No credential collection:** PostTab never reads or transmits your cookies, passwords, or session tokens. The only network request to `posttab.app` is license key verification from the extension.
+- **Localhost only:** The WebSocket bridge binds strictly to `127.0.0.1` and rejects arbitrary web origins.
+- **Data stays on your machine:** Drafts, posts, media, comments, swipe clips, and analytics live locally in `~/.posttab/posttab.db`.
+- **Zero credential collection:** PostTab never reads or transmits your cookies, passwords, or session tokens. The only request to `posttab.app` checks the plan of your signed-in PostTab account.
 
 ---
 
 ## Troubleshooting
 
-- **`EXTENSION_OFFLINE` / "Extension not connected":** Ensure Chrome is running with the PostTab extension enabled, open the extension toolbar popup/Workspace, and check that it says **MCP Connected** (click **Reconnect** if needed). Queued posts can be opened later with `manage_schedule` (`action: "push_to_tabs"`).
-- **Port in use:** If another program uses port `19428`, set `POSTTAB_BRIDGE_PORT` in your MCP config and update the port in the extension's **Settings & MCP** tab.
-- **`login_required`:** Sign in to that platform in the same Chrome profile and retry (or call `manage_schedule` with `push_to_tabs`).
-- **`PLAN_REQUIRED` / `QUOTA_EXCEEDED`:** You reached a Free plan limit or invoked a Pro-only feature. The post remains safely queued in your local ledger.
+- **`EXTENSION_OFFLINE`:** Confirm your browser is running with the PostTab extension enabled, open the PostTab Workspace popup/page, and check **MCP Connected**.
+- **Port in use:** Set `POSTTAB_BRIDGE_PORT` in your MCP config and match it in extension **Settings & MCP**.
+- **`login_required`:** Sign in to that platform in the same browser profile and retry (or run `manage_schedule({ action: "push_to_tabs" })`).
+- **Pro features locked:** Sign in to **[posttab.app](https://posttab.app)** in the same browser profile so the extension refreshes your plan automatically.
 
-Need help? Check the [MCP docs](https://posttab.app/mcp), [Agent Skill guide](https://posttab.app/skill), or email [support@posttab.app](mailto:support@posttab.app).
+Need help? Check [posttab.app/mcp](https://posttab.app/mcp), [posttab.app/download](https://posttab.app/download), [posttab.app/skill](https://posttab.app/skill), or email [support@posttab.app](mailto:support@posttab.app).
 
 ---
 
