@@ -10,14 +10,14 @@
 
 PostTab gives your AI agent (**Claude Code, Codex, Claude Desktop, Cursor, Windsurf, ChatGPT, OpenClaw**) real logged-in browser tabs to publish, natively schedule, listen, engage, and read back analytics across **11 platforms** — **X (Twitter) & X Articles, LinkedIn, Reddit, Substack, Medium, Threads, Bluesky, YouTube Shorts, TikTok, Instagram, and Facebook** — with **zero social media API keys** and **zero X API fees**.
 
-[Website](https://posttab.app) · [Download Extension (Multi-Browser)](https://posttab.app/download) · [MCP Docs](https://posttab.app/mcp) · [Agent Skills](https://posttab.app/skill) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
+[Website](https://posttab.app) · [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) · [Standalone ZIP (Multi-Browser)](https://posttab.app/download) · [MCP Docs](https://posttab.app/mcp) · [Agent Skills](https://posttab.app/skill) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
 
 ---
 
 ## Why PostTab
 
 - **Zero API keys, zero X API tax:** Works directly through your existing logged-in browser tabs — including platforms with expensive or nonexistent official APIs (X Articles, Substack, Medium, Reddit, TikTok, Instagram, Facebook).
-- **Multi-browser standalone extension (no store lock-in):** Download the verified MV3 package directly from [posttab.app/download](https://posttab.app/download) and install in 30 seconds on **Google Chrome 116+, Arc, Brave, Microsoft Edge, Vivaldi, or Dia**.
+- **One-click Chrome Web Store + multi-browser standalone fallback:** Install in one click from the [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) (automatic updates, no Developer Mode needed), or download the verified MV3 ZIP from [posttab.app/download](https://posttab.app/download) for **Arc, Brave, Microsoft Edge, Vivaldi, Dia**, or offline setups.
 - **22 MCP tools + CLI + Agent Skills:** Not just posting — full lifecycle publishing (`variants`, native threads, `firstComment` auto-plugs, LinkedIn PDF carousels, up to **2 GB** local video), 5-platform native scheduling, bidirectional comment inbox, social listening (`search_posts` / `read_thread`), Brand Voice profiles, Swipe File (`Alt+Shift+S`), and 11-platform metrics readback.
 - **Local-first privacy:** Bridges exclusively over loopback `ws://127.0.0.1:19428` and stores everything in a local SQLite ledger (`~/.posttab/posttab.db`). Cookies, passwords, drafts, comments, and analytics stay on your machine.
 - **Direct publish or Draft-First — your choice:** Publishes directly by default (`auto_publish`, with graceful fallback to `draft_ready` if confirmation is blocked), or pass `mode: "draft"` / toggle extension Settings to review every composer tab before clicking Post.
@@ -39,11 +39,12 @@ AI Agent ──MCP stdio──▶ posttab-mcp ──ws://127.0.0.1:19428──�
 
 ## Quick Start
 
-### 1. Install the Multi-Browser Extension (30 seconds)
+### 1. Install the Browser Extension
 
-1. Download the standalone SHA-256 verified MV3 package from **[posttab.app/download](https://posttab.app/download)** and unzip into a permanent folder (e.g. `~/Applications/PostTab`).
-2. Open `chrome://extensions` (or your browser's Extensions page), enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
-3. In that same browser profile, sign in to the social platforms you want to use.
+- **Option A — Chrome Web Store (Recommended, 1-click):** Install directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba)** — no Developer Mode required, automatic updates included. Works on Google Chrome and Chromium browsers with Web Store access.
+- **Option B — Standalone Multi-Browser ZIP (Fallback / Offline):** Download the SHA-256 verified MV3 package from **[posttab.app/download](https://posttab.app/download)** (for Arc, Brave, Edge, Vivaldi, Dia, or restricted networks), unzip into a permanent folder (e.g. `~/Applications/PostTab`), open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
+
+In that same browser profile, sign in to the social platforms you want to publish to.
 
 ### 2. Add `posttab-mcp` to Your AI Agent
 

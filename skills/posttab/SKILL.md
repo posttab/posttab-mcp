@@ -10,17 +10,18 @@ PostTab drives your real, logged-in browser tabs (Google Chrome, Arc, Brave, Mic
 ## Prerequisites
 
 - **MCP server** configured: `claude mcp add posttab -- npx -y posttab-mcp` (requires Node.js 22.13+).
-- **PostTab browser extension** installed from `https://posttab.app/download` (works on Chrome 116+, Arc, Brave, Edge, Vivaldi, and Dia) and signed in to target platforms in the same profile.
+- **PostTab browser extension** installed 1-click from the [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) (or standalone ZIP from `https://posttab.app/download` for Chrome 116+, Arc, Brave, Edge, Vivaldi, and Dia) and signed in to target platforms in the same profile.
 - **CLI fallback** (offline/scriptable): `npx posttab <preflight|schedule|publish|ledger|export|voice|ideas>`.
 
 ## Non-Negotiable Operating Rules
 
-1. **Always check setup & voice first**:
-   - Before drafting or publishing, call `list_platforms` (verify `extensionConnected: true`, active `plan`, and `signedInPlatforms`) and `manage_brand_voice({ action: "get" })` (or read `posttab://voice-profile`) so every draft sounds like the user—never generic AI.
-2. **Direct publish by default, preview on request**:
-   - `publish_post`, `publish_article`, `publish_video`, `draft_first_comment`, `draft_reply`, and `quote_post` default to `mode: "auto_publish"` (or the user's Extension Settings preference): PostTab fills the composer and clicks Post/Schedule automatically, falling back to `draft_ready` if confirmation is blocked.
-   - Pass `mode: "draft"` whenever the user asks to preview, review, or draft before publishing.
-   - If any call returns `status: "draft_ready"`, tell the user to review the opened tab and click Send.
+1. **Always check setup, plan & voice first**:
+   - Before drafting or publishing, call `list_platforms` (verify `extensionConnected: true`, active `plan`, `features`, and `signedInPlatforms`).
+   - If `features.contentManagement` is `true` (Pro/Lifetime), call `manage_brand_voice({ action: "get" })` (or read `posttab://voice-profile`) so every draft sounds like the user. On Free plans, skip `manage_brand_voice` and match the user's tone from the current repo, reference text, or product intro.
+2. **Direct publish for posts, draft-first for replies/comments/quotes**:
+   - `publish_post`, `publish_article`, and `publish_video` default to `mode: "auto_publish"` (or that browser profile's Extension Settings preference): PostTab fills the composer and clicks Post/Schedule automatically, falling back to `draft_ready` if confirmation is blocked. Pass `mode: "draft"` whenever the user asks to preview first.
+   - `draft_first_comment`, `draft_reply`, and `quote_post` default to `mode: "draft"` (human preview); pass `mode: "auto_publish"` only when the user asks to send immediately.
+   - If any call returns `status: "draft_ready"`, tell the user to review the opened tab and click Send. If any delivery returns `pending_confirmation`, check `list_posts` or the platform before retrying — never double-post.
 3. **Never blast identical copy across clashing platforms**:
    - Pass `variants` in a **single** `publish_post` or `manage_schedule` call so each platform gets native copy (punchy thread on X, `<210`-char hook before LinkedIn's `...more` fold, conversational non-promotional breakdown with explicit `subreddit` + `title` + optional `flair` on Reddit, `<=300` chars on Bluesky, `<=500` chars on Threads).
 4. **Move outbound links into `firstComment`**:

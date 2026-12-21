@@ -10,7 +10,7 @@ Discover real buyer-intent conversations across Reddit, X, LinkedIn, and Substac
 ## Prerequisites
 
 - **PostTab MCP server:** `claude mcp add posttab -- npx -y posttab-mcp` (Node.js 22.13+)
-- **PostTab browser extension:** Download from `https://posttab.app/download` (supports Chrome 116+, Arc, Brave, Edge, Vivaldi, and Dia)
+- **PostTab browser extension:** Install 1-click from the [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba), or download the standalone ZIP from `https://posttab.app/download` (Chrome 116+, Arc, Brave, Edge, Vivaldi, Dia).
 - **Plan note:** `search_posts`, `read_thread`, `get_post_comments`, `draft_reply`, and `quote_post` require a PostTab Pro or Lifetime plan.
 
 ## Rate-Limit & Anti-Spam Guardrails (Mandatory)
@@ -38,5 +38,5 @@ Discover real buyer-intent conversations across Reddit, X, LinkedIn, and Substac
    - Verify the author and thread topic carefully before responding.
 
 5. **Draft & Deliver Replies Safely**
-   - Present the shortlisted threads and proposed replies to the user first (or pass `mode: "draft"` to `draft_reply` / `quote_post` for human review before sending unless the user explicitly requested `mode: "auto_publish"`).
+   - Present the shortlisted threads and proposed replies to the user first. `draft_reply` and `quote_post` default to `mode: "draft"` for human review; pass `mode: "auto_publish"` only when the user explicitly requests immediate submission.
    - For high-performing posts worth remembering as structural inspiration, save them via `save_idea({ kind: "swipe", platform, sourceUrl, body, notes })`.
