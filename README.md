@@ -8,6 +8,8 @@
 [![Platforms](https://img.shields.io/badge/platforms-11-4142F5.svg)](https://posttab.app/mcp)
 [![Browsers](https://img.shields.io/badge/browsers-Chrome%20%7C%20Arc%20%7C%20Brave%20%7C%20Edge%20%7C%20Vivaldi%20%7C%20Dia-18181b.svg)](https://posttab.app/download)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-posttab-posttab-mcp-a6541495/badge.svg)](https://www.tensorblock.co/mcp/servers/github-posttab-posttab-mcp-a6541495)
+
 PostTab gives your AI agent (**Claude Code, Codex, Claude Desktop, Cursor, Windsurf, ChatGPT, OpenClaw**) real logged-in browser tabs to publish, natively schedule, listen, engage, and read back analytics across **11 platforms** — **X (Twitter) & X Articles, LinkedIn, Reddit, Substack, Medium, Threads, Bluesky, YouTube Shorts, TikTok, Instagram, and Facebook** — with **zero social media API keys** and **zero X API fees**.
 
 [Website](https://posttab.app) · [Chrome Web Store](https://chromewebstore.google.com/detail/ojocbpdkpjdgldocigehjodijopkifba) · [Standalone ZIP (Multi-Browser)](https://posttab.app/download) · [MCP Docs](https://posttab.app/mcp) · [Agent Skills](https://posttab.app/skill) · [npm](https://www.npmjs.com/package/posttab-mcp) · [Pricing](https://posttab.app/pricing)
