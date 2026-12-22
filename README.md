@@ -240,4 +240,6 @@ Need help? Check [posttab.app/mcp](https://posttab.app/mcp), [posttab.app/downlo
 
 ## License
 
-Proprietary. © PostTab ([posttab.app](https://posttab.app)).
+The Agent Skills (`skills/`), documentation, and MCP registry manifests in this public repository are licensed under the [MIT License](./LICENSE).
+
+The PostTab browser extension and compiled `posttab-mcp` distribution are proprietary software governed by the [PostTab Terms of Service](https://posttab.app/terms). © 2026 Aibeike Inc. ([posttab.app](https://posttab.app)).
