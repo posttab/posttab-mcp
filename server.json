@@ -3,7 +3,7 @@
   "name": "io.github.posttab/posttab-mcp",
   "title": "PostTab",
   "description": "Local-first social media MCP for 11 platforms using real browser tabs. Zero API keys.",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "websiteUrl": "https://posttab.app",
   "repository": {
     "url": "https://github.com/posttab/posttab-mcp",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "posttab-mcp",
-      "version": "2.3.2",
+      "version": "2.3.3",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
